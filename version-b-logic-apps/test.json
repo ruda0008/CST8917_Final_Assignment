@@ -1,0 +1,26 @@
+# Scenario 1 auto approve
+
+{
+    "employee_name": "Alice Smith",
+    "employee_email": "venom0836@duck.com",
+    "amount": 45.00,
+    "category": "meals",
+    "description": "Team lunch",
+    "manager_email": "ruda0008@algonquinlive.com"
+}
+# Scenario 5 invalid
+{
+    "employee_name": "Eve Brown",
+    "amount": 75.00,
+    "category": "travel"
+}
+
+# Scenario 2 manger request
+{
+    "employee_name": "Bob Jones",
+    "employee_email": "venom0836@duck.com",
+    "amount": 350.00,
+    "category": "equipment",
+    "description": "Mechanical keyboard",
+    "manager_email": "ruda0008@algonquinlive.com"
+}

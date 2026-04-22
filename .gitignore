@@ -1,0 +1,30 @@
+# Local settings — never commit real secrets
+local.settings.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Azure Functions
+.python_packages/
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Azurite local storage emulator data
+__blobstorage__/
+__queuestorage__/
+__azurite_db*__.json
+
+# Node (pptx build script)
+node_modules/

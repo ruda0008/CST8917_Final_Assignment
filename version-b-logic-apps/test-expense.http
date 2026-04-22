@@ -1,0 +1,105 @@
+
+
+
+@sbNamespace = your-servicebus-namespace
+@sbQueue = expense-requests
+
+### ── Scenario 1: Auto-approve (amount < $100)
+POST https://{{sbNamespace}}.servicebus.windows.net/{{sbQueue}}/messages
+Authorization: SharedAccessSignature sr=YOUR_SAS_TOKEN_HERE
+Content-Type: application/json
+BrokerProperties: {"Label":"expense-request"}
+
+{
+  "employee_name": "Alice Smith",
+  "employee_email": "venom0836@duck.com",
+  "amount": 45.00,
+  "category": "meals",
+  "description": "Team lunch with new hire",
+  "manager_email": "ruda0008@algonquinlive.com"
+}
+
+###
+
+### ── Scenario 2: Manager approves (amount >= $100)
+
+
+POST https://{{sbNamespace}}.servicebus.windows.net/{{sbQueue}}/messages
+Authorization: SharedAccessSignature sr=YOUR_SAS_TOKEN_HERE
+Content-Type: application/json
+BrokerProperties: {"Label":"expense-request"}
+
+{
+  "employee_name": "Bob Jones",
+  "employee_email": "venom0836@duck.com",
+  "amount": 350.00,
+  "category": "equipment",
+  "description": "Mechanical keyboard and ergonomic mouse",
+  "manager_email": "ruda0008@algonquinlive.com"
+}
+
+###
+
+### ── Scenario 3: Manager rejects (amount >= $100)
+POST https://{{sbNamespace}}.servicebus.windows.net/{{sbQueue}}/messages
+Authorization: SharedAccessSignature sr=YOUR_SAS_TOKEN_HERE
+Content-Type: application/json
+BrokerProperties: {"Label":"expense-request"}
+
+{
+  "employee_name": "Carol White",
+  "employee_email": "venom0836@duck.com",
+  "amount": 250.00,
+  "category": "travel",
+  "description": "Flight to Toronto for client meeting",
+  "manager_email": "ruda0008@algonquinlive.com"
+}
+
+###
+
+### ── Scenario 4: Escalated (timeout)
+
+POST https://{{sbNamespace}}.servicebus.windows.net/{{sbQueue}}/messages
+Authorization: SharedAccessSignature sr=YOUR_SAS_TOKEN_HERE
+Content-Type: application/json
+BrokerProperties: {"Label":"expense-request"}
+
+{
+  "employee_name": "Dave Green",
+  "employee_email": "venom0836@duck.com",
+  "amount": 500.00,
+  "category": "software",
+  "description": "Annual JetBrains All Products license",
+  "manager_email": "ruda0008@algonquinlive.com"
+}
+
+###
+
+### ── Scenario 5: Missing required fields 
+POST https://{{sbNamespace}}.servicebus.windows.net/{{sbQueue}}/messages
+Authorization: SharedAccessSignature sr=YOUR_SAS_TOKEN_HERE
+Content-Type: application/json
+BrokerProperties: {"Label":"expense-request"}
+
+{
+  "employee_name": "Eve Brown",
+  "amount": 75.00,
+  "category": "travel"
+}
+
+###
+
+### ── Scenario 6: Invalid category 
+POST https://{{sbNamespace}}.servicebus.windows.net/{{sbQueue}}/messages
+Authorization: SharedAccessSignature sr=YOUR_SAS_TOKEN_HERE
+Content-Type: application/json
+BrokerProperties: {"Label":"expense-request"}
+
+{
+  "employee_name": "Frank Black",
+  "employee_email": "venom0836@duck.com",
+  "amount": 60.00,
+  "category": "entertainment",
+  "description": "Client dinner",
+  "manager_email": "ruda0008@algonquinlive.com"
+}
