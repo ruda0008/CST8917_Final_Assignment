@@ -9,7 +9,7 @@ Patterns demonstrated:
   - Activity chaining: validate → request approval → notify
 """
 
-import json
+import json 
 import logging
 import os
 import smtplib
